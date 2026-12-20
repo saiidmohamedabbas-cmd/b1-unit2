@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E0E10">
+<title>B1 Assignment · Interchange 2 · Unit 2 · Dr. Saiid</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:#0E0E10;color:#F2E8D5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid #232326;position:sticky;top:0;z-index:40;background:#0E0E10}
+.logo{display:flex;align-items:center;gap:9px}
+.logo svg{width:26px;height:26px;flex:0 0 auto}
+.logo b{font-size:24px;letter-spacing:-.5px;font-weight:800;color:#F2E8D5}
+.hd{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#E8231A;font-weight:800}
+.hd small{display:block;color:#cfc6b6;letter-spacing:.02em;text-transform:none;font-size:12px;font-weight:600;margin-top:2px}
+.me{margin-left:auto;font-size:12px;color:#9a938a;text-align:right;line-height:1.3}
+.me b{color:#F2E8D5;font-size:13px;display:block}
+main{flex:1 1 auto;padding:20px 18px 40px}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.1;margin:6px 0 8px;letter-spacing:-.5px}
+h2{font-size:clamp(19px,3.4vw,24px);margin:0 0 6px;letter-spacing:-.2px}
+h3{font-size:16px;margin:0 0 8px}
+p{margin:0 0 12px;line-height:1.6}
+.kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#E8231A;font-weight:800;margin-bottom:8px}
+.ar{color:#c9a26a;font-size:14.5px;direction:rtl;line-height:1.7;margin:0 0 14px}
+.note{color:#9a938a;font-size:14px;line-height:1.55}
+.steps{display:flex;gap:6px;margin:0 0 18px;flex-wrap:wrap}
+.step{font-size:12px;color:#8b8b93;border:1px solid #26262b;border-radius:999px;padding:6px 11px;background:#131316}
+.step.on{color:#fff;background:#E8231A;border-color:#E8231A;font-weight:700}
+.step.done{color:#7fd6a0;border-color:#1f4a33}
+.card{background:#131316;border:1px solid #232326;border-radius:16px;padding:16px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:720px){.grid{grid-template-columns:1fr}}
+.topic{background:#131316;border:1px solid #232326;border-radius:16px;padding:14px;cursor:pointer;transition:border-color .15s,background .15s;text-align:left;color:#F2E8D5;font:inherit}
+.topic:hover{border-color:#3a3a42}
+.topic.on{border-color:#E8231A;background:#1a1012}
+.topic .tt{font-size:16px;font-weight:800;margin-bottom:4px}
+.topic .ts{font-size:13.5px;color:#a9a29a;line-height:1.5}
+.topic .tn{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#E8231A;font-weight:800;margin-bottom:6px}
+.btn{border:1px solid #2b2b30;background:#17171b;color:#F2E8D5;border-radius:12px;padding:13px 18px;font-size:15px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:#3a3a42}
+.btn.pri{background:#E8231A;border-color:#E8231A;color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.wide{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spacer{flex:1 1 auto}
+.brief{background:#101013;border:1px solid #232326;border-radius:14px;padding:14px;margin:0 0 14px}
+.brief ul{margin:8px 0 0;padding-left:20px;color:#cfc6b6;font-size:14.5px;line-height:1.7}
+.brief .use{margin-top:10px;font-size:13.5px;color:#c9a26a}
+textarea{width:100%;min-height:46vh;background:#0b0b0d;color:#F2E8D5;border:1px solid #2b2b30;border-radius:14px;
+ padding:14px;font-size:16px;line-height:1.7;resize:vertical;font-family:inherit}
+textarea:focus{outline:none;border-color:#E8231A}
+.counter{display:flex;align-items:center;gap:10px;margin:10px 0 0}
+.bar{flex:1 1 auto;height:8px;background:#1d1d21;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#E8231A;transition:width .2s}
+.bar.good i{background:#2ecc71}
+.wc{font-variant-numeric:tabular-nums;font-size:13px;color:#9a938a;min-width:92px;text-align:right}
+.wc.good{color:#2ecc71}
+.recwrap{display:flex;align-items:center;gap:16px;margin:6px 0 0}
+.rec{width:86px;height:86px;border-radius:50%;border:2px solid #E8231A;background:#1a1012;color:#fff;font-size:13px;font-weight:800;cursor:pointer;flex:0 0 auto}
+.rec.on{background:#E8231A;animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,35,26,.5)}70%{box-shadow:0 0 0 16px rgba(232,35,26,0)}100%{box-shadow:0 0 0 0 rgba(232,35,26,0)}}
+.timer{font-size:34px;font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:-1px}
+audio{width:100%;margin-top:8px}
+input[type=text]{width:100%;background:#0b0b0d;border:1px solid #2b2b30;border-radius:12px;color:#F2E8D5;padding:13px;font-size:16px}
+input[type=text]:focus{outline:none;border-color:#E8231A}
+.msg{padding:12px 14px;border-radius:12px;font-size:14.5px;line-height:1.6;margin:12px 0 0}
+.msg.ok{background:#0f2418;border:1px solid #1f4a33;color:#b8f0cd}
+.msg.err{background:#2a1113;border:1px solid #5a1f22;color:#ffc9cb}
+.msg.info{background:#131316;border:1px solid #2b2b30;color:#cfc6b6}
+.report h3{margin-top:18px}
+.ok-list,.fix-list{list-style:none;margin:0;padding:0}
+.ok-list li{background:#0f2418;border:1px solid #1f4a33;border-radius:12px;padding:10px 12px;margin:0 0 8px;color:#b8f0cd;font-size:14.5px;line-height:1.55}
+.fix-list li{background:#2a1113;border:1px solid #5a1f22;border-radius:12px;padding:10px 12px;margin:0 0 8px;color:#ffd7d8;font-size:14.5px;line-height:1.6}
+.fix-list .q{display:block;color:#fff;font-weight:600;margin-bottom:4px}
+.fix-list .c{display:block;color:#b8f0cd;margin-top:4px}
+.next{background:#141a13;border:1px solid #2c4a22;border-radius:14px;padding:14px;color:#d8f0c8;font-size:15px;line-height:1.6}
+.hide{display:none !important}
+footer{padding:14px 18px 24px;text-align:center;color:#6f6a63;font-size:12px;border-top:1px solid #1b1b1f}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#E8231A" stroke-width="3"/><path d="M27 13.5a9 9 0 1 0 0 13" fill="none" stroke="#F2E8D5" stroke-width="3.4" stroke-linecap="round"/></svg>
+    <b>Circle</b>
+  </div>
+  <div class="hd">B1 Assignment<small>Interchange 2 · Unit 2 · Life in the city</small></div>
+  <div class="me"><b>Dr. Saiid</b>الدكتور سعيد</div>
+</header>
+<main>
+<div class="wrap">
+<div class="steps">
+  <div class="step on" id="st1">1 · Topic</div>
+  <div class="step" id="st2">2 · Write</div>
+  <div class="step" id="st3">3 · Record</div>
+  <div class="step" id="st4">4 · Send</div>
+</div>
+
+<!-- STEP 1 -->
+<section id="s1">
+  <div class="kick">Your assignment · التكليف</div>
+  <h1>Write about life in your city. Then say it.</h1>
+  <p class="ar">اكتب حوالي ٥٠٠ كلمة في موضوع من المواضيع اللي تحت، وبعدين سجّل نفس الكلام بصوتك. الاتنين بيتبعتوا للدكتور سعيد في تسليم واحد.</p>
+  <p class="note">Write about 500 words. Choose one topic. When you finish, record the same text in your own voice and send both together.</p>
+
+  <div class="grid" id="topics"></div>
+
+  <div class="card" id="briefBox" style="margin-top:16px">
+    <div class="kick" id="bKick">Choose a topic</div>
+    <h2 id="bTitle">Pick one topic above</h2>
+    <div id="bBody" class="note">Each topic gives you questions to answer and the language of Unit 2 to use.</div>
+  </div>
+
+  <div class="row">
+    <div class="spacer"></div>
+    <button class="btn pri" id="toWrite" disabled>Start writing · ابدأ الكتابة</button>
+  </div>
+</section>
+<!-- STEP 2 -->
+<section id="s2" class="hide">
+  <div class="kick">Step 2 · Writing</div>
+  <h2 id="wTitle">Your writing</h2>
+  <p class="note" id="wHint">Write about 500 words. Use the questions in your topic. Do not worry about small mistakes — write, then check.</p>
+  <textarea id="essay" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="sentences"
+    placeholder="Start here. Write in English."></textarea>
+  <div class="counter">
+    <div class="bar" id="bar"><i></i></div>
+    <div class="wc" id="wc">0 / 500 words</div>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <button class="btn" id="backTopic">← Topic</button>
+    <div class="spacer"></div>
+    <button class="btn pri" id="toRec" disabled>Next: record · سجّل</button>
+  </div>
+  <div class="msg info" id="wMsg" style="display:none"></div>
+</section>
+
+<!-- STEP 3 -->
+<section id="s3" class="hide">
+  <div class="kick">Step 3 · Your voice</div>
+  <h2>Now say the same words.</h2>
+  <p class="ar">سجّل نفس النص بصوتك. مش لازم تحفظه — اقرأ من اللي كتبته. سجّل تاني قد ما تحب.</p>
+  <p class="note">Read your writing out loud. Your voice stays on your phone until you press send.</p>
+
+  <div class="card">
+    <div class="recwrap">
+      <button class="rec" id="recBtn">Record</button>
+      <div>
+        <div class="timer" id="timer">0:00</div>
+        <div class="note" id="recSt">Press Record and read your text.</div>
+      </div>
+    </div>
+    <div id="player" class="hide"><audio id="au" controls preload="metadata"></audio></div>
+    <div class="msg info" id="paceMsg" style="display:none"></div>
+  </div>
+
+  <div class="row">
+    <button class="btn" id="backWrite">← Writing</button>
+    <div class="spacer"></div>
+    <button class="btn pri" id="toSend" disabled>Next: send · ابعت</button>
+  </div>
+</section>
+<!-- STEP 4 -->
+<section id="s4" class="hide">
+  <div class="kick">Step 4 · Send</div>
+  <h2>Send it to Dr. Saiid</h2>
+  <p class="note">Your writing and your recording go together in one submission, with your name.</p>
+  <div class="card">
+    <h3>Your name · اسمك</h3>
+    <input type="text" id="sname" placeholder="Write your name as it is in class" autocomplete="name" autocapitalize="words">
+    <div class="msg info" id="sendMsg" style="display:none"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" id="backRec">← Recording</button>
+      <div class="spacer"></div>
+      <button class="btn pri" id="sendBtn" disabled>Send · ابعت التسليم</button>
+    </div>
+  </div>
+  <div class="note" id="sumLine"></div>
+</section>
+
+<!-- REPORT -->
+<section id="s5" class="hide report">
+  <div class="kick">Your report · تقريرك</div>
+  <h1 style="font-size:clamp(22px,4.4vw,32px)">Well done, <span id="rName">student</span>.</h1>
+  <p class="note">This is a first check by the page. Dr. Saiid reads your writing and listens to your recording himself.</p>
+
+  <div id="rPace" class="msg info"></div>
+
+  <h3>What you did well · إيه اللي كان صح</h3>
+  <ul class="ok-list" id="rGood"></ul>
+
+  <h3>What to fix · إيه اللي محتاج تصليح</h3>
+  <ul class="fix-list" id="rFix"></ul>
+
+  <h3>One next step · خطوة واحدة جاية</h3>
+  <div class="next" id="rNext"></div>
+
+  <div class="row" style="margin-top:20px">
+    <button class="btn" id="againBtn">Write a better version</button>
+  </div>
+</section>
+
+</div>
+</main>
+<footer>Circle · Dr. Saiid — B1 · Interchange 2 · Unit 2</footer>
+<script>
+/* ---------------- config ---------------- */
+var FN_URL = 'https://oyxqvmhiscerpinhptve.supabase.co/functions/v1/b1';
+var SB_URL = 'https://oyxqvmhiscerpinhptve.supabase.co';
+var SB_KEY = 'sb_publishable_yu8vQu5JR5U488QbYNf2aw_y-LYtfUD';
+var TARGET = 500, MIN_SEND = 300, MIN_GOOD = 450, MAX_GOOD = 560;
+
+/* ---------------- topics ---------------- */
+var TOPICS = [
+ { id:'mycity', k:'Describe', t:'Life in my city',
+   s:'Your city, your area, how you move around, and what is missing.',
+   brief:['Describe the city or the area you live in now.',
+          'Say how you and your family get around: bus, metro, car, walking, taxi.',
+          'Say what public services are good and what is a problem.',
+          'Finish with two or three things the city should do.'],
+   qs:['Where do you live, and what is your area like?',
+       'How do you get to work, to school or to meet your friends?',
+       'What is there too much of in your city? What is there not enough of?',
+       'Which city service do you use most, and is it good?',
+       'What should the city change first, and why?'],
+   use:'too many cars · too much noise · not enough buses · fewer cars · less pollution · more parks' },
+
+ { id:'mayor', k:'Write a letter', t:'A letter to the mayor',
+   s:'Polite complaints and polite questions about your area.',
+   brief:['Write a letter to the mayor of your city. Start "Dear Mayor".',
+          'Say who you are and where you live.',
+          'Describe two problems in your area with expressions of quantity.',
+          'Ask two or three polite questions using indirect questions.',
+          'Finish politely and say thank you.'],
+   qs:['What are the two biggest problems in your area?',
+       'What is there too much of, and what is there not enough of?',
+       'What do you want to know? (timetable, plans, cost, opening date)',
+       'What should the city do about it?',
+       'How do you end a polite letter?'],
+   use:'Could you tell me where the new bus stop will be? · Do you know when the road will open? · too much traffic · not enough parking' },
+
+ { id:'journey', k:'Tell a story', t:'The journey I will never forget',
+   s:'A terrible trip: what happened, and what went wrong.',
+   brief:['Tell the story of one journey that went badly (bus, train, taxi, plane, car).',
+          'Say where you were going, who was with you, and what happened.',
+          'Use the past to tell the story, and expressions of quantity to describe the situation.',
+          'Say how you felt and how it finished.',
+          'End with what you do differently now.'],
+   qs:['Where were you going, and with whom?',
+       'What went wrong first? What happened next?',
+       'How many people were there? How long did you wait?',
+       'What was there too much of or not enough of on that day?',
+       'What did you learn from it?'],
+   use:'there were too many people · there was not enough time · we waited for hours · fewer buses that day' },
+
+ { id:'perfect', k:'Imagine', t:'My perfect neighbourhood',
+   s:'Design the area you would like to live in, and compare it with yours.',
+   brief:['Describe your perfect neighbourhood: streets, transport, shops, services, green places.',
+          'Say what it has and how much of it (too many? not enough? more? fewer? less?).',
+          'Compare it with the area you live in now.',
+          'Say who would live there and why.',
+          'Finish with one sentence about your real area.'],
+   qs:['What is in your perfect neighbourhood?',
+       'How much transport is there? How many parks?',
+       'What is different from your area today?',
+       'Who would live there?',
+       'What do you miss most in your real area?'],
+   use:'there would be more · fewer cars · less noise · not enough space · plenty of · a few' },
+
+ { id:'guide', k:'Give advice', t:'A guide for a visitor',
+   s:'A visitor is coming to your city for three days. Tell them what to do.',
+   brief:['A visitor is coming to your city for the first time, for three days.',
+          'Tell them where to go, how to move around, and what to avoid.',
+          'Answer the questions a visitor usually asks, using indirect questions.',
+          'Give practical advice about money, transport and time.',
+          'Finish with one thing they must not miss.'],
+   qs:['Which places should a visitor see first?',
+       'How should they travel around the city?',
+       'What time do the buses or the metro stop? How can they find out?',
+       'What should they be careful about?',
+       'What is the one thing they must not miss?'],
+   use:'Could you tell me where I can buy a ticket? · Do you know what time the metro closes? · a few · not enough time · plenty of' },
+
+ { id:'cityvillage', k:'Compare', t:'City or village?',
+   s:'Two ways of living, and which one is better for you.',
+   brief:['Compare life in a big city with life in a small town or village.',
+          'Say what each place has too much of and not enough of.',
+          'Say what is easier and what is harder in each place.',
+          'Say where you live now and if you are happy with it.',
+          'Finish with where you would like to live in ten years.'],
+   qs:['What is good about life in a big city?',
+       'What is good about life in a small town?',
+       'What is there too much of in each place?',
+       'Where do you live now, and is it your choice?',
+       'Where would you like to live in ten years?'],
+   use:'too much noise · less traffic · fewer shops · not enough work · more opportunities' }
+];
+
+/* ---------------- helpers ---------------- */
+function $(id){ return document.getElementById(id); }
+function show(n){
+  for(var i=1;i<=5;i++){ var s=$('s'+i); if(s) s.classList.toggle('hide', i!==n); }
+  for(var j=1;j<=4;j++){ var st=$('st'+j); if(st) st.classList.toggle('on', j===n); if(st) st.classList.toggle('done', j<n); }
+  window.scrollTo(0,0);
+}
+function el(tag, cls, txt){ var d=document.createElement(tag); if(cls) d.className=cls; if(txt!=null) d.textContent=txt; return d; }
+function fmt(ms){ var s=Math.max(0,Math.round(ms/1000)); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2); }
+function esc(s){ return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+
+/* ---------------- state ---------------- */
+var S = { topic:null, essay:'', blob:null, url:null, ms:0, mime:'', name:'', sent:false, id:null };
+var mr=null, chunks=[], stream=null, timerId=0, startedAt=0, recording=false;
+
+/* ---------------- topics ---------------- */
+function paintTopics(){
+  var host=$('topics'); host.innerHTML='';
+  TOPICS.forEach(function(t){
+    var b=el('button','topic');
+    b.type='button';
+    b.appendChild(el('div','tn',t.k));
+    b.appendChild(el('div','tt',t.t));
+    b.appendChild(el('div','ts',t.s));
+    b.addEventListener('click',function(){
+      S.topic=t;
+      Array.prototype.forEach.call(host.children,function(c){c.classList.remove('on');});
+      b.classList.add('on');
+      paintBrief(t);
+      $('toWrite').disabled=false;
+    });
+    host.appendChild(b);
+  });
+}
+function paintBrief(t){
+  $('bKick').textContent=t.k+' · your brief';
+  $('bTitle').textContent=t.t;
+  var box=$('bBody'); box.innerHTML='';
+  box.appendChild(el('div','note','Write about 500 words. Answer these questions in your text:'));
+  var ul=el('ul');
+  t.qs.forEach(function(q){ ul.appendChild(el('li',null,q)); });
+  box.appendChild(ul);
+  box.appendChild(el('div','use','Unit 2 language to use: '+t.use));
+  var ar=el('div','ar','اكتب إجاباتك في شكل نص متصل، مش أسئلة وأجوبة.');
+  box.appendChild(ar);
+}
+
+/* ---------------- writing ---------------- */
+function wordsOf(t){
+  var m=String(t).match(/[A-Za-z0-9'’\-]+/g);
+  return m?m.length:0;
+}
+function paintCounter(){
+  var w=wordsOf(S.essay);
+  var pct=Math.min(100, Math.round(w/TARGET*100));
+  $('bar').firstChild.style.width=pct+'%';
+  var good = w>=MIN_GOOD && w<=MAX_GOOD;
+  $('bar').classList.toggle('good', good);
+  $('wc').classList.toggle('good', good);
+  $('wc').textContent=w+' / 500 words';
+  $('toRec').disabled = w<MIN_SEND;
+  var m=$('wMsg');
+  if(w>0 && w<MIN_SEND){ m.style.display='block'; m.className='msg info'; m.textContent='You have '+w+' words. Aim for about 500. You can go to the recording at '+MIN_SEND+' words, but a longer text is better.'; }
+  else if(w>MAX_GOOD){ m.style.display='block'; m.className='msg info'; m.textContent='You have '+w+' words — that is more than 560. A little shorter is better: choose your best ideas.'; }
+  else m.style.display='none';
+}
+
+/* ---------------- recording ---------------- */
+function micOk(){ return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); }
+function pickMime(){
+  var list=['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'];
+  if(!window.MediaRecorder || !MediaRecorder.isTypeSupported) return '';
+  for(var i=0;i<list.length;i++){ if(MediaRecorder.isTypeSupported(list[i])) return list[i]; }
+  return '';
+}
+function extFor(m){ if(!m) return 'm4a'; if(m.indexOf('mp4')>=0) return 'm4a'; if(m.indexOf('ogg')>=0) return 'ogg'; return 'webm'; }
+function stopTracks(){ try{ if(stream){ stream.getTracks().forEach(function(t){t.stop();}); } }catch(e){} stream=null; }
+
+function startRec(){
+  if(!micOk()){ $('recSt').textContent='This browser cannot record. Use Chrome on Android or Safari on iPhone.'; return; }
+  var mime=pickMime();
+  var opts = mime?{mimeType:mime}:{};
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}).then(function(st){
+    stream=st; chunks=[]; mr = opts.mimeType? new MediaRecorder(st,opts) : new MediaRecorder(st);
+    mr.ondataavailable=function(e){ if(e.data && e.data.size>0) chunks.push(e.data); };
+    mr.onstop=function(){
+      var type=(mr && mr.mimeType) || mime || 'audio/mp4';
+      S.blob=new Blob(chunks,{type:type});
+      S.mime=type;
+      if(S.url) URL.revokeObjectURL(S.url);
+      S.url=URL.createObjectURL(S.blob);
+      $('au').src=S.url;
+      $('player').classList.remove('hide');
+      $('recSt').textContent='Listen to yourself. If you are happy, go on.';
+      $('toSend').disabled=false;
+      paintPace();
+      stopTracks();
+    };
+    mr.start();
+    recording=true; startedAt=Date.now();
+    $('recBtn').classList.add('on'); $('recBtn').textContent='Stop';
+    $('recSt').textContent='Recording… read your text.';
+    $('timer').textContent='0:00';
+    timerId=setInterval(function(){ $('timer').textContent=fmt(Date.now()-startedAt); },250);
+  }).catch(function(){
+    $('recSt').textContent='The microphone is closed. Allow the microphone in your browser and try again.';
+  });
+}
+function stopRec(){
+  try{ if(mr && mr.state!=='inactive') mr.stop(); }catch(e){}
+  recording=false; clearInterval(timerId);
+  S.ms=Date.now()-startedAt;
+  $('timer').textContent=fmt(S.ms);
+  $('recBtn').classList.remove('on'); $('recBtn').textContent='Record again';
+}
+function paintPace(){
+  var w=wordsOf(S.essay), sec=Math.max(1,Math.round(S.ms/1000));
+  var wpm=Math.round(w/(sec/60));
+  var box=$('paceMsg'); box.style.display='block'; box.className='msg info';
+  var txt='You spoke for '+fmt(S.ms)+' — about '+wpm+' words a minute.';
+  if(wpm<80) txt+=' That is slow for a text of '+w+' words. Check that you read the whole text, or record again.';
+  else if(wpm>190) txt+=' That is very fast. Read again a little slower so every word is clear.';
+  else txt+=' A good speed for reading your own writing.';
+  box.textContent=txt;
+}
+
+/* ---------------- assessment (no DOM, no grades, no accent) ---------------- */
+var BASE_VERBS = ['go','live','work','want','need','like','play','study','have','do','make','come','take','get','think','know','say','see','eat','drink','walk','drive','use','watch','read','write','speak','teach','start','finish','help','visit','travel','buy','give','find','feel','look','call','try','ask','tell','move','pay','meet','sit','stand','open','close','build','change','choose','decide','enjoy','prefer','hate','love','remember','forget','understand','believe','hope','wait','stay','leave','arrive','return','send','bring','put','keep','show','grow','spend','save','cost','improve','reduce','increase','provide','offer','allow','suggest','explain','describe','compare','complain','agree'];
+var PAST = ['went','saw','came','took','got','made','said','had','bought','thought','knew','gave','found','told','felt','left','met','paid','sat','stood','spoke','wrote','ate','drank','ran','began','broke','chose','drove','flew','heard','kept','lost','meant','sent','slept','spent','won','understood','wore'];
+var CITY_WORDS = ['transport','transportation','traffic','rush hour','subway','metro','bus','bus stop','bus station','train','taxi','car','parking','parking garage','parking space','traffic light','street','road','highway','bridge','neighbourhood','neighborhood','area','district','city','town','village','service','services','facility','facilities','school','hospital','clinic','park','library','market','shop','mall','ATM','bank','police','pollution','noise','rubbish','garbage','clean','safe','crowded','pedestrian','bicycle','bike','lane','square'];
+var QUANT = ['too many','too much','not enough','fewer','less','more','plenty of','a few','a lot of','enough'];
+var LINKERS = ['because','so','however','also','for example','for instance','first','second','finally','although','but','in addition','as a result','then'];
+var CONTRA = {'dont':"don't",'cant':"can't",'wont':"won't",'isnt':"isn't",'arent':"aren't",'wasnt':"wasn't",'werent':"weren't",'doesnt':"doesn't",'didnt':"didn't",'havent':"haven't",'hasnt':"hasn't",'couldnt':"couldn't",'shouldnt':"shouldn't",'wouldnt':"wouldn't",'im':"I'm",'ive':"I've",'thats':"that's",'theres':"there's",'lets':"let's"};
+var STOP = {the:1,a:1,an:1,and:1,or:1,but:1,to:1,of:1,in:1,on:1,at:1,for:1,is:1,are:1,am:1,was:1,were:1,be:1,been:1,it:1,this:1,that:1,these:1,those:1,i:1,you:1,he:1,she:1,we:1,they:1,my:1,your:1,his:1,her:1,our:1,their:1,not:1,no:1,do:1,does:1,did:1,have:1,has:1,had:1,can:1,will:1,would:1,with:1,from:1,as:1,so:1,if:1,when:1,there:1,very:1,also:1,about:1,more:1,much:1,many:1,some:1,any:1,me:1,us:1,them:1,him:1,what:1,which:1,who:1,how:1,why:1,where:1,all:1,one:1,two:1,three:1,up:1,out:1,by:1,like:1,than:1,then:1,just:1,only:1,too:1,get:1,got:1,go:1,going:1,make:1,made:1};
+
+function sentencesOf(t){
+  var out=[], cur='';
+  for(var i=0;i<t.length;i++){
+    var ch=t[i]; cur+=ch;
+    if(ch==='.'||ch==='!'||ch==='?'){ if(cur.trim()) out.push(cur.trim()); cur=''; }
+    else if(ch==='\n'){ if(cur.trim()) out.push(cur.trim()); cur=''; }
+  }
+  if(cur.trim()) out.push(cur.trim());
+  return out.filter(function(s){ return /[A-Za-z]/.test(s); });
+}
+function countOf(list, lower){
+  var n=0, used=[];
+  list.forEach(function(w){
+    var re=new RegExp('(^|[^A-Za-z])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^A-Za-z]|$)','i');
+    if(re.test(lower)){ n++; used.push(w); }
+  });
+  return {n:n, used:used};
+}
+function quote(s){ s=String(s).trim(); return s.length>110? s.slice(0,110)+'…' : s; }
+
+function analyse(text){
+  var t=String(text||''), lower=' '+t.toLowerCase()+' ';
+  var words=(t.match(/[A-Za-z0-9'’\-]+/g)||[]);
+  var wc=words.length;
+  var sents=sentencesOf(t);
+  var paras=t.split(/\n\s*\n|\n/).filter(function(p){return /[A-Za-z]/.test(p);});
+  var avg = sents.length? Math.round(wc/sents.length) : 0;
+  var good=[], fixes=[];
+
+  /* --- positives --- */
+  if(wc>=MIN_GOOD && wc<=MAX_GOOD) good.push('Length: '+wc+' words — exactly the size of text this assignment asks for.');
+  else if(wc>=MIN_SEND) good.push('You wrote '+wc+' words and finished a full text.');
+  if(paras.length>=3) good.push('You divided your writing into '+paras.length+' paragraphs, so it is easy to follow.');
+  var q=countOf(QUANT, lower);
+  if(q.n>=2) good.push('You used Unit 2 expressions of quantity: '+q.used.slice(0,4).join(', ')+'.');
+  var cw=countOf(CITY_WORDS, lower);
+  if(cw.n>=5) good.push('Good city vocabulary: '+cw.used.slice(0,6).join(', ')+'.');
+  var lk=countOf(LINKERS, lower);
+  if(lk.n>=3) good.push('You connected your ideas ('+lk.used.slice(0,4).join(', ')+'), so the text moves.');
+  if(/\b(could you tell me|can you tell me|do you know)\b/i.test(t)) good.push('You used polite indirect questions — exactly the Unit 2 structure.');
+  if(avg>=8 && avg<=20) good.push('Your sentences are a good length for B1 (about '+avg+' words each).');
+  if(sents.length>=12) good.push('You wrote '+sents.length+' sentences — a real text, not a few lines.');
+
+  /* --- capitals at the start --- */
+  sents.forEach(function(s){
+    var m=s.match(/[A-Za-z]/);
+    if(m && m[0]===m[0].toLowerCase()){
+      fixes.push({q:quote(s), p:'A sentence starts with a capital letter.', c:capFirst(s)});
+    }
+  });
+
+  /* --- lowercase i --- */
+  var li=t.match(/[^A-Za-z]i[^A-Za-z]/g);
+  if(li && li.length>0) fixes.push({q:'"i" written '+(li.length)+' time(s) in small letters', p:'The word I is always a capital letter.', c:'Change i to I everywhere.'});
+
+  /* --- doubled words --- */
+  var dd=t.match(/\b([A-Za-z]+)\s+\1\b/gi);
+  if(dd && dd.length) fixes.push({q:quote(dd[0]), p:'The same word is written twice.', c:'Delete one of them.'});
+
+  /* --- he/she/it + base verb --- */
+  var hv=new RegExp('\\b(he|she|it)\\s+('+BASE_VERBS.join('|')+')\\b','gi');
+  var hv2=new RegExp('\\b(my (father|mother|brother|sister|friend|son|daughter|neighbour|neighbor|city|area))\\s+('+BASE_VERBS.join('|')+')\\b','gi');
+  var hvm=t.match(hv)||t.match(hv2);
+  if(hvm && hvm.length){
+    var bad=hvm[0], parts=bad.split(/\s+/), lastw=parts[parts.length-1];
+    fixes.push({q:quote(bad), p:'With he, she or it, the verb takes -s in the present.', c:bad.replace(new RegExp(lastw+'\\b','i'), thirdPerson(lastw))});
+  }
+
+  /* --- he don't --- */
+  var hd=t.match(/\b(he|she|it)\s+(don't|dont|do not)\b/gi);
+  if(hd && hd.length) fixes.push({q:quote(hd[0]), p:'With he, she and it we use does not / doesn\'t.', c:hd[0].replace(/don'?t|do not/i,"doesn't")});
+
+  /* --- did + past --- */
+  var dp=new RegExp('\\bdid\\s+('+PAST.join('|')+')\\b','gi');
+  var dpm=t.match(dp);
+  if(dpm && dpm.length) fixes.push({q:quote(dpm[0]), p:'After did, use the base verb, not the past form.', c:dpm[0].replace(new RegExp('\\b('+PAST.join('|')+')\\b','i'), baseOf(dpm[0]))});
+
+  /* --- a / an --- */
+  var aV=t.match(/\ba\s+(?!uni|use|usu|one|eu|ewe)([aeiouAEIOU][a-z]+)\b/);
+  if(aV) fixes.push({q:quote(aV[0]), p:'Before a vowel sound we write an, not a.', c:'an '+aV[1]});
+  var aC=t.match(/\ban\s+(?!hour|honest|honou|heir)([bcdfgjklmnpqrstvwxyz][a-z]+)\b/i);
+  if(aC) fixes.push({q:quote(aC[0]), p:'Before a consonant sound we write a, not an.', c:'a '+aC[1]});
+
+  /* --- contractions without apostrophe --- */
+  Object.keys(CONTRA).forEach(function(k){
+    var re=new RegExp('\\b'+k+'\\b','i');
+    if(re.test(t)) fixes.push({q:quote(t.match(re)[0]), p:'This word needs an apostrophe.', c:CONTRA[k]});
+  });
+
+  /* --- people is --- */
+  if(/\bpeople\s+(is|was)\b/i.test(t)){ var pm=t.match(/\bpeople\s+(is|was)\b/i); fixes.push({q:quote(pm[0]), p:'People is a plural word.', c:pm[0].replace(/is|was/i,function(w){return w.toLowerCase()==='is'?'are':'were';})}); }
+
+  /* --- long sentences --- */
+  sents.forEach(function(s){
+    var n=(s.match(/[A-Za-z0-9'’\-]+/g)||[]).length;
+    if(n>34) fixes.push({q:quote(s), p:'This sentence has '+n+' words. It is hard to follow.', c:'Cut it into two sentences at a good place.'});
+  });
+
+  /* --- paragraphs --- */
+  if(wc>=300 && paras.length<3) fixes.push({q:'The whole text is in '+paras.length+' paragraph(s).', p:'A 500-word text needs 4 or 5 paragraphs: one idea in each.', c:'Start a new paragraph for each new idea.'});
+
+  /* --- indirect question order --- */
+  var iq=t.match(/\b(could|can)\s+you\s+tell\s+me\s+(where|when|what|why|how|who)\s+(is|are|do|does|did|can|will)\b/i)||t.match(/\bdo\s+you\s+know\s+(where|when|what|why|how)\s+(is|are|do|does)\b/i);
+  if(iq) fixes.push({q:quote(iq[0]), p:'In an indirect question the subject comes before the verb.', c:'Example: Could you tell me where the station is? (not where is the station)'});
+
+  /* --- quantifiers --- */
+  if(q.n<2 && wc>=200) fixes.push({q:'You used '+q.n+' expression(s) of quantity.', p:'Unit 2 is about quantity: too many, too much, not enough, fewer, less, more.', c:'Add two of them: "There are too many cars, and there are not enough buses."'});
+
+  /* --- overused word --- */
+  var freq={};
+  words.forEach(function(w){ var k=w.toLowerCase(); if(k.length>3 && !STOP[k]) freq[k]=(freq[k]||0)+1; });
+  var top=null, topN=0;
+  Object.keys(freq).forEach(function(k){ if(freq[k]>topN){ topN=freq[k]; top=k; } });
+  if(top && topN>=9 && wc>250) fixes.push({q:'"'+top+'" is used '+topN+' times.', p:'A repeated word makes the text flat.', c:'Use it less: change two or three of them for another word or a pronoun.'});
+
+  /* --- cap the list, keep the most useful --- */
+  fixes = fixes.slice(0,6);
+
+  var next='';
+  if(wc<MIN_GOOD) next='Write a longer version: add one more paragraph and reach about 500 words. Add the details a reader cannot guess (names, times, places, numbers).';
+  else if(q.n<2) next='In your next text, use four expressions of quantity from Unit 2 (too many, too much, not enough, fewer, less) — one in each paragraph.';
+  else if(!/\b(could you tell me|can you tell me|do you know)\b/i.test(t)) next='Next time, ask three polite questions with "Could you tell me where…?" and "Do you know what time…?" — and put the subject before the verb.';
+  else if(fixes.length) next='Read your text again and correct the points above, then record it once more. Reading your own corrections out loud fixes them faster than writing them again.';
+  else next='Now say it again without reading: close the text and tell the same story in your own words for two minutes. That is the next step from writing to speaking.';
+
+  return {words:wc, sentences:sents.length, paragraphs:paras.length, avg:avg, good:good, fixes:fixes, next:next,
+          quant:q.n, city:cw.n, linkers:lk.n};
+}
+function capFirst(s){ return s.replace(/[A-Za-z]/, function(c){ return c.toUpperCase(); }); }
+function thirdPerson(v){
+  var lv=v.toLowerCase();
+  if(/(s|sh|ch|x|z|o)$/.test(lv)) return lv+'es';
+  if(/[^aeiou]y$/.test(lv)) return lv.slice(0,-1)+'ies';
+  if(lv==='have') return 'has';
+  if(lv==='do') return 'does';
+  if(lv==='go') return 'goes';
+  return lv+'s';
+}
+function baseOf(phrase){
+  var l=phrase.toLowerCase();
+  var map={went:'go',saw:'see',came:'come',took:'take',got:'get',made:'make',said:'say',had:'have',bought:'buy',thought:'think',knew:'know',gave:'give',found:'find',told:'tell',felt:'feel',left:'leave',met:'meet',paid:'pay',sat:'sit',stood:'stand',spoke:'speak',wrote:'write',ate:'eat',drank:'drink',ran:'run',began:'begin',broke:'break',chose:'choose',drove:'drive',flew:'fly',heard:'hear',kept:'keep',lost:'lose',meant:'mean',sent:'send',slept:'sleep',spent:'spend',won:'win',understood:'understand',wore:'wear'};
+  Object.keys(map).forEach(function(k){ l=l.replace(new RegExp('\\b'+k+'\\b'),map[k]); });
+  return l;
+}
+
+/* ---------------- submit ---------------- */
+function reportText(name, res, secs){
+  var lines=[];
+  lines.push('Student: '+name);
+  lines.push('Topic: '+(S.topic?S.topic.t:'-'));
+  lines.push('Words: '+res.words+' | Recording: '+fmt(S.ms)+' | Pace: '+Math.round(res.words/Math.max(1,secs/60))+' words/min');
+  lines.push('');
+  lines.push('What was right:');
+  (res.good.length?res.good:['—']).forEach(function(g){ lines.push('- '+g); });
+  lines.push('');
+  lines.push('What to fix:');
+  if(!res.fixes.length) lines.push('- Nothing from the automatic checks. Dr. Saiid reads the text himself.');
+  res.fixes.forEach(function(f){ lines.push('- "'+f.q+'" -> '+f.p+' Fix: '+f.c); });
+  lines.push('');
+  lines.push('One next step: '+res.next);
+  return lines.join('\n');
+}
+
+function submitNow(){
+  var name=$('sname').value.trim();
+  if(!name){ msg('sendMsg','err','Write your name first.'); $('sname').focus(); return; }
+  if(!S.blob){ msg('sendMsg','err','Record your voice first.'); return; }
+  if(!S.essay || wordsOf(S.essay)<MIN_SEND){ msg('sendMsg','err','Your text is too short to send.'); return; }
+  S.name=name;
+  var res=analyse(S.essay);
+  var secs=Math.round(S.ms/1000);
+  var rep=reportText(name,res,secs);
+  $('sendBtn').disabled=true;
+  msg('sendMsg','info','Sending… keep this page open.');
+
+  var ext=extFor(S.mime);
+  var stamp=new Date().toISOString().replace(/[:.]/g,'-');
+  var path='b1-'+stamp+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
+  var hdr={apikey:SB_KEY, Authorization:'Bearer '+SB_KEY};
+
+  fetch(SB_URL+'/storage/v1/object/speaking/'+path,{method:'POST',headers:Object.assign({'Content-Type':S.mime||'audio/mp4'},hdr),body:S.blob})
+   .then(function(r){ if(r.ok) return true; return r.text().then(function(t){throw new Error(t);}); })
+   .then(function(){
+     return fetch(FN_URL,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify({
+       op:'submit', name:name, text:S.essay, report:rep, topic:(S.topic?S.topic.t:''),
+       audio_path:path, seconds:secs, words:res.words
+     })});
+   })
+   .then(function(r){ if(r.ok) return r.json(); return r.text().then(function(t){throw new Error(t);}); })
+   .then(function(j){
+     if(!j || !j.ok) throw new Error('not delivered');
+     S.sent=true; S.id=j.id;
+     paintReport(name,res,secs);
+     show(5);
+   })
+   .catch(function(e){
+     $('sendBtn').disabled=false;
+     msg('sendMsg','err','The submission did not go through. Your writing and your recording are still here — try again, or download the recording and send it to Dr. Saiid yourself.');
+     var dl=document.createElement('a');
+     dl.className='btn'; dl.style.cssText='display:inline-block;margin-top:10px;text-decoration:none';
+     dl.href=S.url; dl.download=(name||'student')+'.'+extFor(S.mime); dl.textContent='⬇ Download my recording';
+     $('sendMsg').appendChild(dl);
+     var cp=document.createElement('button'); cp.className='btn'; cp.type='button'; cp.style.cssText='margin-top:10px;margin-left:8px';
+     cp.textContent='Copy my text'; cp.addEventListener('click',function(){
+       if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(S.essay); cp.textContent='Copied'; }
+     });
+     $('sendMsg').appendChild(cp);
+   });
+}
+
+/* ---------------- report ---------------- */
+function paintReport(name,res,secs){
+  $('rName').textContent=name;
+  var wpm=Math.round(res.words/Math.max(1,secs/60));
+  var p=$('rPace'); p.className='msg info';
+  p.textContent='Your text: '+res.words+' words in '+res.sentences+' sentences, '+res.paragraphs+' paragraph(s). Your recording: '+fmt(S.ms)+' — about '+wpm+' words a minute.'+(wpm<80?' That is slow for this text: check you read all of it.':(wpm>190?' That is very fast: slower is clearer.':' A good reading speed.'));
+  var g=$('rGood'); g.innerHTML='';
+  (res.good.length?res.good:['You finished the task: you wrote a full text and recorded it.']).forEach(function(x){ g.appendChild(el('li',null,x)); });
+  var f=$('rFix'); f.innerHTML='';
+  if(!res.fixes.length){
+    var li=el('li'); li.appendChild(el('span','q','Nothing from the automatic checks.'));
+    li.appendChild(el('span','c','That does not mean there are no mistakes — it means the checks on this page did not find the ones they look for. Dr. Saiid reads your text himself.'));
+    f.appendChild(li);
+  } else {
+    res.fixes.forEach(function(x){
+      var li=el('li');
+      li.appendChild(el('span','q','"'+x.q+'"'));
+      li.appendChild(document.createTextNode(x.p));
+      li.appendChild(el('span','c','Fix: '+x.c));
+      f.appendChild(li);
+    });
+  }
+  $('rNext').textContent=res.next;
+}
+function msg(id, cls, text){
+  var m=$(id); m.style.display='block'; m.className='msg '+cls; m.textContent=text;
+}
+
+/* ---------------- wiring ---------------- */
+paintTopics();
+$('toWrite').addEventListener('click', function(){
+  if(!S.topic) return;
+  $('wTitle').textContent=S.topic.t;
+  $('wHint').textContent='Write about 500 words. '+S.topic.qs[0]+' '+S.topic.qs[1];
+  show(2);
+  $('essay').focus();
+});
+$('backTopic').addEventListener('click', function(){ show(1); });
+$('essay').addEventListener('input', function(){ S.essay=$('essay').value; paintCounter(); });
+$('toRec').addEventListener('click', function(){ show(3); });
+$('backWrite').addEventListener('click', function(){ show(2); });
+$('recBtn').addEventListener('click', function(){ if(recording) stopRec(); else startRec(); });
+$('toSend').addEventListener('click', function(){
+  $('sumLine').textContent = wordsOf(S.essay)+' words · recording '+fmt(S.ms)+' · '+(S.topic?S.topic.t:'');
+  show(4);
+});
+$('backRec').addEventListener('click', function(){ show(3); });
+$('sname').addEventListener('input', function(){
+  var v=$('sname').value.trim();
+  $('sendBtn').disabled = !(v.length>1 && S.blob && wordsOf(S.essay)>=MIN_SEND);
+});
+$('sendBtn').addEventListener('click', submitNow);
+$('againBtn').addEventListener('click', function(){
+  S.blob=null; S.url=null; S.ms=0; S.sent=false;
+  $('player').classList.add('hide'); $('au').removeAttribute('src');
+  $('recBtn').textContent='Record'; $('recSt').textContent='Press Record and read your text.';
+  $('timer').textContent='0:00'; $('paceMsg').style.display='none';
+  $('toSend').disabled=true; $('sendBtn').disabled=true;
+  $('sendMsg').style.display='none';
+  show(2);
+});
+window.addEventListener('beforeunload', function(e){
+  if(S.essay && !S.sent){ e.preventDefault(); e.returnValue=''; }
+});
+</script>
+</body>
+</html>
