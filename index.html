@@ -650,7 +650,7 @@ function paintReport(name,res,secs){
   $('rName').textContent=name;
   var wpm=Math.round(res.words/Math.max(1,secs/60));
   var p=$('rPace'); p.className='msg info';
-  p.textContent='Your text: '+res.words+' words in '+res.sentences+' sentences, '+res.paragraphs+' paragraph(s). Your recording: '+fmt(S.ms)+' — about '+wpm+' words a minute.'+(wpm<80?' That is slow for this text: check you read all of it.':(wpm>190?' That is very fast: slower is clearer.':' A good reading speed.'));
+  p.textContent='Your text: '+res.words+' words in '+res.sentences+' sentences, '+res.paragraphs+' paragraph(s). Your recording: '+fmt(secs*1000)+' — about '+wpm+' words a minute.'+(wpm<80?' That is slow for this text: check you read all of it.':(wpm>190?' That is very fast: slower is clearer.':' A good reading speed.'));
   var g=$('rGood'); g.innerHTML='';
   (res.good.length?res.good:['You finished the task: you wrote a full text and recorded it.']).forEach(function(x){ g.appendChild(el('li',null,x)); });
   var f=$('rFix'); f.innerHTML='';
